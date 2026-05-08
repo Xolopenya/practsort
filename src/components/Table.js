@@ -14,7 +14,10 @@ const Table = (props) => {
 
     const [dataTable, setDataTable] = useState(props.data); //в dataTable храним данные для ввода в таблицу. 
     // Функция SetDataTable для обновления состояния
-    const updateDataTable = (value) => setDataTable(value);
+    const updateDataTable = (value) => {
+        setDataTable(value);
+        props.onFilterChange(value); //коллбек onFilterChange 
+    };
     //Cоздадим состояние activePage, в котором будет 
     // храниться номер текущей страницы данных (по умолчанию укажем первую страницу), 
     // а также функцию для его обновления:
